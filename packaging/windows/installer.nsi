@@ -171,6 +171,9 @@ Section "Uninstall"
   DeleteRegValue HKLM "Software\Policies\Chromium" "UrlKeyedAnonymizedDataCollectionEnabled"
   DeleteRegValue HKLM "Software\Policies\Chromium" "SyncDisabled"
   DeleteRegValue HKLM "Software\Policies\Chromium" "BrowserSignin"
+  ; the key itself goes too when nothing else (another Chromium, an admin's
+  ; own policy) still keeps a value in it; found on the signing station 2026-12-12
+  DeleteRegKey /ifempty HKLM "Software\Policies\Chromium"
   DeleteRegKey HKLM "${UNINSTKEY}"
   ; user profiles (%LOCALAPPDATA%\Chromium) are the user's and are left alone
   RMDir /r "$INSTDIR"
